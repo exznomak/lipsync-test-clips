@@ -1,6 +1,8 @@
 # Lip-sync test clips
 
-A guide and a script to make 15 short clips that show whether sound and picture match on a TV, soundbar or receiver.
+15 short clips that show whether sound and picture match on a TV, soundbar or receiver, plus the guide and script to make them yourself.
+
+**[Download the clips](https://www.dropbox.com/scl/fo/wx8yxs63jnj1vzt1nzw4l/AL78ixwLtUE3lHXo0_VyhoA?rlkey=vr9c0189z6mesdvs192hg95r2&dl=0)** (82 MB for all of them)
 
 > **Warning: bright flashes.** Each clip flashes the whole screen white 12 times, about once every 2 seconds. Do not watch if you are sensitive to flashing light.
 
@@ -26,7 +28,7 @@ There is one clip per format because many TVs and soundbars delay each format di
 | 14 | HDR10 | DTS 5.1 | 10.8 ms |
 | 15 | Dolby Vision 8.1 | AC3 5.1 | 5.5 ms |
 
-The last column is the delay inside the file itself, as decoded by FFmpeg. It is the middle value of the 12 beeps. Subtract it from what you measure. The script writes the exact value for every beep to `manifest.json`. SDR clips are 1080p and the others are 2160p, all at 23.976 frames per second.
+The last column is the delay inside the file itself, as decoded by FFmpeg. It is the middle value of the 12 beeps. Subtract it from what you measure. `manifest.json` has the exact value for every beep. SDR clips are 1080p and the others are 2160p, all at 23.976 frames per second.
 
 ## Using the clips
 
@@ -84,7 +86,7 @@ ffmpeg -i sdr.mkv -i beeps.ac3 -map 0:v -map 1:a -c copy "SDR AC3.mkv"
 
 Change the two input files for the other formats. `-c copy` matters: without it FFmpeg encodes the sound again.
 
-That covers clips 05, 09, 10, 11, 12 and 14. Clips made this way were within 1 ms of the ones the script makes.
+That covers clips 05, 09, 10, 11, 12 and 14. Clips made this way were within 1 ms of the ones in the download.
 
 ## Atmos, Dolby Vision and DTS-HD MA
 
@@ -128,6 +130,6 @@ The script decodes every finished file. It stops if a flash is on the wrong fram
 
 ## Licence
 
-The script and this guide are under the [MIT licence](LICENSE).
+The script and this guide are under the [MIT licence](LICENSE). The downloaded clips are only meant for testing your own equipment.
 
 This is an independent project. It is not connected to Dolby, DTS or FFmpeg, and their names are used only to say which format a clip has.
